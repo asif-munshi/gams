@@ -3,6 +3,7 @@
 	import favicon from "#lib/assets/favicon.svg";
 	import type { LayoutProps } from "./$types";
 	import { ModeWatcher } from "mode-watcher";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -12,4 +13,6 @@
 </svelte:head>
 
 <ModeWatcher />
-{@render children()}
+<Tooltip.Provider delayDuration={250}>
+	{@render children()}
+</Tooltip.Provider>
